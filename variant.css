@@ -195,3 +195,12 @@ html[data-variant="3"]{ --base:#05060A; }
   [data-variant="3"] body.page-home .heroL{ transform:translateY(-12px); }
   [data-variant="3"] body.page-home .meta{ transform:none; }
 }
+
+/* ---- short windows: the closing band has a fixed height, so on a laptop the
+   hero copy lifts by the height it is short of, and clears the footer ---- */
+@media (min-width:761px) and (max-height:900px){
+  [data-variant="3"] body.page-home .hero{ overflow:visible; }
+  [data-variant="3"] body.page-home .heroL{
+    transform:translateY(calc(-26px - (900px - 100vh) * .5));
+  }
+}
