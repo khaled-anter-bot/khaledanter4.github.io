@@ -1095,3 +1095,18 @@ d.textContent=('0'+n.getDate()).slice(-2)+' '+M[n.getMonth()]+' '+n.getFullYear(
   };
 })();
 /* the home table scrolls and fades with the hero, like the rest of the panel */
+/* the home table sits 26px from the window edge whatever the panel's padding is */
+(function(){
+  try{
+    var m=document.querySelector('#top .meta')||document.querySelector('.meta');
+    if(!m) return;
+    var panel=m.closest('.panel')||m.parentElement;
+    function place(){
+      var pad=parseFloat(getComputedStyle(panel).paddingRight)||0;
+      m.style.setProperty('right',(26-pad)+'px','important');
+    }
+    place();
+    window.addEventListener('resize',place);
+    setTimeout(place,600);
+  }catch(e){}
+})();
